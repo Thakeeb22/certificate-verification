@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Certificate Verification | Edulog</title>
+
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+
+<body class="min-h-screen bg-slate-100">
+
+  <main class="flex min-h-screen items-center justify-center px-4 py-10">
+
+    <section class="w-full max-w-lg">
+
+      <!-- Logo / Brand -->
+      <div class="mb-6 text-center">
+
+        <div
+          class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-2xl font-bold text-white shadow-lg">
+          <img src="/img/edulog logo.png" alt="edulog logo">
+          
+        </div>
+
+        <h1 class="text-xl font-bold text-slate-900">
+          Edulog Global Resources and Consult
+        </h1>
+
+        <p class="mt-1 text-sm text-slate-500">
+          Certificate Verification
+        </p>
+
+      </div>
+
+
+      <!-- Loading -->
+      <div id="loading" class="rounded-2xl bg-white p-8 text-center shadow-xl">
+
+        <div
+          class="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600">
+        </div>
+
+        <p class="mt-4 text-sm text-slate-500">
+          Verifying certificate...
+        </p>
+
+      </div>
+
+
+      <!-- Result -->
+      <div
+        id="result"
+        class="hidden overflow-hidden rounded-2xl bg-white shadow-xl">
+
+        <!-- Status Header -->
+        <div id="statusHeader" class="px-6 py-8 text-center">
+
+          <div
+            id="statusIcon"
+            class="mx-auto flex h-16 w-16 items-center justify-center rounded-full text-3xl">
+          </div>
+
+          <h2 id="statusTitle" class="mt-4 text-2xl font-bold">
+          </h2>
+
+          <p id="statusMessage" class="mt-2 text-sm">
+          </p>
+
+        </div>
+
+
+        <!-- Certificate Information -->
+        <div id="certificateInfo" class="hidden border-t border-slate-200 px-6 py-6">
+
+          <h3 class="mb-5 text-sm font-semibold uppercase tracking-wider text-slate-500">
+            Certificate Details
+          </h3>
+
+          <div class="space-y-4">
+
+            <div>
+              <p class="text-xs font-medium text-slate-500">
+                Recipient
+              </p>
+
+              <p id="recipientName" class="mt-1 text-base font-semibold text-slate-900">
+              </p>
+            </div>
+
+
+            <div>
+              <p class="text-xs font-medium text-slate-500">
+                Programme
+              </p>
+
+              <p id="programme" class="mt-1 text-base font-semibold text-slate-900">
+              </p>
+            </div>
+
+
+            <div>
+              <p class="text-xs font-medium text-slate-500">
+                Certificate ID
+              </p>
+
+              <p id="certificateId" class="mt-1 font-mono text-sm font-semibold text-slate-900">
+              </p>
+            </div>
+
+
+            <div>
+              <p class="text-xs font-medium text-slate-500">
+                Issue Date
+              </p>
+
+              <p id="issueDate" class="mt-1 text-base font-semibold text-slate-900">
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4 text-center">
+
+          <p class="text-xs text-slate-500">
+            This verification is provided by
+          </p>
+
+          <p class="mt-1 text-sm font-semibold text-slate-700">
+            Edulog Global Educational Resources and Consult
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script src="/js/verify.js"></script>
+
+</body>
+
+</html>

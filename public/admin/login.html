@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Login | Edulog</title>
+
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+
+<body class="min-h-screen bg-slate-100">
+
+  <main class="flex min-h-screen items-center justify-center px-4">
+
+    <div class="w-full max-w-md">
+
+      <!-- Brand -->
+      <div class="mb-8 text-center">
+
+        <div
+          class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-xl font-bold text-white shadow-lg">
+          E
+        </div>
+
+        <h1 class="text-2xl font-bold text-slate-900">
+          Edulog
+        </h1>
+
+        <p class="mt-1 text-sm text-slate-500">
+          Certificate Administration
+        </p>
+
+      </div>
+
+
+      <!-- Login Card -->
+      <div class="rounded-2xl bg-white p-8 shadow-xl">
+
+        <h2 class="text-xl font-bold text-slate-900">
+          Admin Login
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500">
+          Sign in to manage certificates.
+        </p>
+
+
+        <!-- Error -->
+        <div
+          id="loginError"
+          class="mt-5 hidden rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+        </div>
+
+
+        <form id="loginForm" class="mt-6 space-y-5">
+
+          <!-- Email -->
+          <div>
+
+            <label
+              for="email"
+              class="mb-2 block text-sm font-medium text-slate-700">
+              Email
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              placeholder="admin@example.com">
+
+          </div>
+
+
+          <!-- Password -->
+          <div>
+
+            <label
+              for="password"
+              class="mb-2 block text-sm font-medium text-slate-700">
+              Password
+            </label>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              autocomplete="current-password"
+              class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              placeholder="Enter your password">
+
+          </div>
+
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            id="loginButton"
+            class="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+
+            Sign In
+
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <p class="mt-6 text-center text-xs text-slate-400">
+        Edulog Global Resources and Consult
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <script src="/js/admin/login.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Certificate Details | Edulog</title>
+
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+
+<body class="min-h-screen bg-slate-100">
+
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white">
+
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">
+          Edulog
+        </h1>
+
+        <p class="text-xs text-slate-500">
+          Certificate Administration
+        </p>
+      </div>
+
+      <a
+        href="/admin/dashboard.html"
+        class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+        ← Dashboard
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+
+
+    <!-- Loading -->
+    <div
+      id="loading"
+      class="rounded-2xl bg-white p-10 text-center shadow-sm">
+
+      <div
+        class="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600">
+      </div>
+
+      <p class="mt-4 text-sm text-slate-500">
+        Loading certificate...
+      </p>
+
+    </div>
+
+
+    <!-- Error -->
+    <div
+      id="errorState"
+      class="hidden rounded-2xl bg-white p-10 text-center shadow-sm">
+
+      <div class="text-4xl">
+        ⚠️
+      </div>
+
+      <h2 class="mt-4 text-xl font-bold text-slate-900">
+        Certificate Not Found
+      </h2>
+
+      <p
+        id="errorMessage"
+        class="mt-2 text-sm text-slate-500">
+      </p>
+
+      <a
+        href="/admin/dashboard.html"
+        class="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+        Back to Dashboard
+      </a>
+
+    </div>
+
+
+    <!-- Certificate -->
+    <div
+      id="certificateContent"
+      class="hidden">
+
+
+      <!-- Page heading -->
+      <div class="mb-6">
+
+        <p class="text-sm font-medium text-blue-600">
+          Certificate Details
+        </p>
+
+        <h2 class="mt-1 text-2xl font-bold text-slate-900">
+          <span id="pageCertificateId"></span>
+        </h2>
+
+      </div>
+
+
+      <div class="grid gap-6 lg:grid-cols-3">
+
+
+        <!-- Information -->
+        <section
+          class="lg:col-span-2 rounded-2xl bg-white shadow-sm">
+
+
+          <div class="border-b border-slate-200 px-6 py-5">
+
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
+              <div>
+
+                <h3 class="text-lg font-bold text-slate-900">
+                  Certificate Information
+                </h3>
+
+                <p class="mt-1 text-sm text-slate-500">
+                  Details of this issued certificate.
+                </p>
+
+              </div>
+
+
+              <span
+                id="statusBadge"
+                class="inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold">
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="space-y-6 px-6 py-6">
+
+
+            <!-- Recipient -->
+
+            <div>
+
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-500">
+                Recipient
+              </p>
+
+              <p
+                id="recipientName"
+                class="mt-2 text-lg font-semibold text-slate-900">
+              </p>
+
+            </div>
+
+
+            <!-- Programme -->
+
+            <div>
+
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-500">
+                Programme
+              </p>
+
+              <p
+                id="programme"
+                class="mt-2 text-base font-semibold text-slate-900">
+              </p>
+
+            </div>
+
+
+            <div class="grid gap-6 sm:grid-cols-2">
+
+
+              <!-- Certificate ID -->
+
+              <div>
+
+                <p class="text-xs font-medium uppercase tracking-wider text-slate-500">
+                  Certificate ID
+                </p>
+
+                <p
+                  id="certificateId"
+                  class="mt-2 font-mono text-sm font-semibold text-slate-900">
+                </p>
+
+              </div>
+
+
+              <!-- Issue Date -->
+
+              <div>
+
+                <p class="text-xs font-medium uppercase tracking-wider text-slate-500">
+                  Issue Date
+                </p>
+
+                <p
+                  id="issueDate"
+                  class="mt-2 text-sm font-semibold text-slate-900">
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Verification URL -->
+
+            <div>
+
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-500">
+                Verification URL
+              </p>
+
+              <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+
+                <input
+                  id="verificationUrl"
+                  readonly
+                  class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+
+                <button
+                  id="copyUrlButton"
+                  class="rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  Copy
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Actions -->
+
+          <div
+            class="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-6 py-5 sm:flex-row">
+
+            <button
+              id="revokeButton"
+              class="rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700">
+              Revoke Certificate
+            </button>
+
+            <button
+              id="deleteButton"
+              class="rounded-lg border border-red-300 px-5 py-3 text-sm font-semibold text-red-600 hover:bg-red-50">
+              Delete
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- QR Code -->
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm">
+
+          <h3 class="text-lg font-bold text-slate-900">
+            QR Code
+          </h3>
+
+          <p class="mt-1 text-sm text-slate-500">
+            Scan to verify this certificate.
+          </p>
+
+
+          <div class="mt-6 flex justify-center">
+
+            <div
+              class="rounded-xl border border-slate-200 bg-white p-3">
+
+              <img
+                id="qrCode"
+                src=""
+                alt="Certificate QR Code"
+                class="h-56 w-56 object-contain">
+
+            </div>
+
+          </div>
+
+
+          <a
+            id="downloadQr"
+            href="#"
+            download
+            class="mt-6 block rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-blue-700">
+
+            Download QR Code
+
+          </a>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <script src="/js/admin/certificate.js"></script>
+
+</body>
+
+</html>

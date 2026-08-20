@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Bulk Certificates | Edulog</title>
+
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+
+<body class="min-h-screen bg-slate-100">
+
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white">
+
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">
+          Edulog
+        </h1>
+
+        <p class="text-xs text-slate-500">
+          Certificate Administration
+        </p>
+      </div>
+
+      <a
+        href="/admin/dashboard.html"
+        class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+
+        ← Dashboard
+
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+
+
+    <!-- Heading -->
+
+    <div class="mb-6">
+
+      <p class="text-sm font-medium text-blue-600">
+        Certificate Management
+      </p>
+
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+        Bulk Create Certificates
+      </h2>
+
+      <p class="mt-1 text-sm text-slate-500">
+        Create certificates for multiple participants at once.
+      </p>
+
+    </div>
+
+
+    <!-- Messages -->
+
+    <div
+      id="successMessage"
+      class="mb-6 hidden rounded-xl border border-green-200 bg-green-50 p-5">
+
+      <p
+        id="successText"
+        class="text-sm font-medium text-green-700">
+      </p>
+
+    </div>
+
+
+    <div
+      id="errorMessage"
+      class="mb-6 hidden rounded-xl border border-red-200 bg-red-50 p-5">
+
+      <p
+        id="errorText"
+        class="text-sm font-medium text-red-700">
+      </p>
+
+    </div>
+
+
+    <div class="grid gap-6 lg:grid-cols-2">
+
+
+      <!-- Form -->
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+
+        <h3 class="text-lg font-bold text-slate-900">
+          Participant Information
+        </h3>
+
+        <p class="mt-1 text-sm text-slate-500">
+          Enter one participant name per line.
+        </p>
+
+
+        <!-- Programme -->
+
+        <div class="mt-6">
+
+          <label
+            for="programme"
+            class="mb-2 block text-sm font-semibold text-slate-700">
+
+            Programme
+
+          </label>
+
+          <input
+            id="programme"
+            type="text"
+            value="SkillsSprint Summer BootCamp"
+            required
+            class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+
+        </div>
+
+
+        <!-- Issue date -->
+
+        <div class="mt-6">
+
+          <label
+            for="issueDate"
+            class="mb-2 block text-sm font-semibold text-slate-700">
+
+            Issue Date
+
+          </label>
+
+          <input
+            id="issueDate"
+            type="date"
+            required
+            class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+
+        </div>
+
+
+        <!-- Names -->
+
+        <div class="mt-6">
+
+          <div class="mb-2 flex items-center justify-between">
+
+            <label
+              for="participants"
+              class="text-sm font-semibold text-slate-700">
+
+              Participant Names
+
+            </label>
+
+            <span
+              id="participantCount"
+              class="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+
+              0 participants
+
+            </span>
+
+          </div>
+
+
+          <textarea
+            id="participants"
+            rows="14"
+            placeholder="Aisha Muhammad&#10;Musa Ibrahim&#10;Fatima Bello&#10;Abdullahi Yusuf"
+            class="w-full resize-y rounded-lg border border-slate-300 px-4 py-3 text-sm leading-7 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"></textarea>
+
+
+          <p class="mt-2 text-xs text-slate-500">
+            Maximum of 100 participants per batch.
+          </p>
+
+        </div>
+
+
+        <!-- Generate -->
+
+        <button
+          id="generateButton"
+          class="mt-6 w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+
+          Generate Certificates
+
+        </button>
+
+      </section>
+
+
+      <!-- Preview -->
+
+      <section class="rounded-2xl bg-white shadow-sm">
+
+        <div class="border-b border-slate-200 p-6">
+
+          <h3 class="text-lg font-bold text-slate-900">
+            Generated Certificates
+          </h3>
+
+          <p class="mt-1 text-sm text-slate-500">
+            Certificates created in this batch will appear here.
+          </p>
+
+        </div>
+
+
+        <!-- Empty -->
+
+        <div
+          id="emptyState"
+          class="p-10 text-center">
+
+          <div class="text-4xl">
+            📄
+          </div>
+
+          <p class="mt-4 font-medium text-slate-700">
+            No certificates generated yet
+          </p>
+
+          <p class="mt-1 text-sm text-slate-500">
+            Enter participant names and click Generate Certificates.
+          </p>
+
+        </div>
+
+
+        <!-- Results -->
+
+        <div
+          id="results"
+          class="hidden divide-y divide-slate-100">
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <script src="/js/admin/bulk-create.js"></script>
+
+</body>
+
+</html>
