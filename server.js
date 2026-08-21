@@ -35,7 +35,7 @@ console.log(
 // Serve frontend files
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/api/certificates", certificateRoutes);
-app.use("/api/admin", adminRoutes);
+
 
 app.get("/test-static", (req, res) => {
   res.send("Static routing is working!");
@@ -64,7 +64,6 @@ app.get("/", (req, res) => {
 // Certificate API routes
 // ===============================
 
-app.use("/api/certificates", certificateRoutes);
 
 
 // ===============================

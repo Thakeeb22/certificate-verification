@@ -55,7 +55,7 @@ const createCertificate = async (req, res) => {
     });
 
     // QR verification URL
-    const verificationUrl = `${process.env.BASE_URL}/verify/${certificateId}`;
+    const verificationUrl = `${process.env.FRONTEND_URL}/verify/${certificateId}`;
 
     // QR directory
     const qrDirectory = path.join(__dirname, "../qrcodes");
@@ -88,7 +88,7 @@ const createCertificate = async (req, res) => {
 
       verificationUrl,
 
-      qrCode: `/qrcodes/${certificateId}.png`,
+      qrCode: `${process.env.BASE_URL}/qrcodes/${certificateId}.png`,
     });
   } catch (error) {
     console.error("Create certificate error:", error);
@@ -416,7 +416,7 @@ const createBulkCertificates = async (req, res) => {
         issueDate: certificate.issueDate,
         status: certificate.status,
         verificationUrl,
-        qrCode: `/qrcodes/${certificateId}.png`,
+        qrCode: `${process.env.BASE_URL}/qrcodes/${certificateId}.png`,
       });
     }
 
