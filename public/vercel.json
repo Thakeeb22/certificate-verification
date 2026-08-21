@@ -3,6 +3,10 @@
     {
       "source": "/verify/:certificateId",
       "destination": "/verify.html"
+    },
+    {
+      "source": "/",
+      "destination": "/verify.html"
     }
   ]
 }
