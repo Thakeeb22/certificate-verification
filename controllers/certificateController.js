@@ -397,7 +397,7 @@ const createBulkCertificates = async (req, res) => {
       });
 
       // Verification URL
-      const verificationUrl = `${process.env.BASE_URL}/verify/${certificateId}`;
+      const verificationUrl = `${process.env.FRONTEND_URL}/verify/${certificateId}`;
 
       // QR path
       const qrFilePath = path.join(qrDirectory, `${certificateId}.png`);
