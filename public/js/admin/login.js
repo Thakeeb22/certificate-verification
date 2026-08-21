@@ -19,7 +19,7 @@ loginForm.addEventListener("submit", async (event) => {
 
   try {
 
-    const response = await fetch("/api/admin/login", {
+    const response = await fetch(`${API_URL}/api/admin/login`, {
       method: "POST",
 
       headers: {

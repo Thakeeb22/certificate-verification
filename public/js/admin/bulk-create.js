@@ -162,7 +162,7 @@ generateButton.addEventListener(
     try {
 
       const response = await fetch(
-        "/api/certificates/bulk",
+        `${API_URL}/api/certificates/bulk`,
         {
           method: "POST",
 

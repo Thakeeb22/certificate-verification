@@ -1,0 +1,1 @@
+const API_URL = "https://certificate-verification-1-1nx4.onrender.com";

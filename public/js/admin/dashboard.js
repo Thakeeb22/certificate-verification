@@ -74,7 +74,7 @@ async function loadCertificates() {
   try {
 
     const response = await fetch(
-      "/api/certificates",
+      `${API_URL}/api/certificates`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -260,7 +260,7 @@ searchInput.addEventListener(
     try {
 
       const response = await fetch(
-        `/api/certificates/search?q=${encodeURIComponent(query)}`,
+        `${API_URL}/api/certificates/search?q=${encodeURIComponent(query)}`,
         {
           headers: {
             Authorization: `Bearer ${token}`

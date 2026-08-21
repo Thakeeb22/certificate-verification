@@ -84,7 +84,7 @@ form.addEventListener("submit", async (event) => {
   try {
 
     const response = await fetch(
-      "/api/certificates",
+      `${API_URL}/api/certificates`,
       {
         method: "POST",
 

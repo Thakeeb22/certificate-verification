@@ -151,7 +151,7 @@ const verifyCertificate = async () => {
 
 
     const response = await fetch(
-  `/api/certificates/verify/${encodeURIComponent(id)}`
+  `${API_URL}/api/certificates/verify/${encodeURIComponent(id)}`
 );
 
 

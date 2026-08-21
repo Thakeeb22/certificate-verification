@@ -38,7 +38,7 @@ async function loadCertificate() {
   try {
 
     const response = await fetch(
-      `/api/certificates/admin/${encodeURIComponent(certificateMongoId)}`,
+      `${API_URL}/api/certificates/admin/${encodeURIComponent(certificateMongoId)}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -157,7 +157,7 @@ function displayCertificate(certificate) {
 
   // QR code
   const qrPath =
-    `/qrcodes/${certificate.certificateId}.png`;
+    `${API_URL}/qrcodes/${certificate.certificateId}.png`;
 
 
   document.getElementById("qrCode").src =
@@ -284,7 +284,7 @@ async function revokeCertificate(id) {
   try {
 
     const response = await fetch(
-      `/api/certificates/admin/${id}/revoke`,
+      `${API_URL}/api/certificates/admin/${id}/revoke`,
       {
         method: "PATCH",
 
@@ -341,7 +341,7 @@ async function deleteCertificate(id) {
   try {
 
     const response = await fetch(
-      `/api/certificates/admin/${id}`,
+      `${API_URL}/api/certificates/admin/${id}`,
       {
         method: "DELETE",
 
